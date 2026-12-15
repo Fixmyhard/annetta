@@ -340,15 +340,6 @@
       background: #f5c8d9c9
     }
 
-    .videos {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      max-width: 850px;
-      margin: auto
-    }
-
-    .video-card,
     .game-card {
       padding: 14px;
       border: 1px solid #ffffffc9;
@@ -356,37 +347,6 @@
       background: #ffffffa8;
       box-shadow: 0 14px 38px #476d8b20;
       backdrop-filter: blur(10px)
-    }
-
-    .video-card video {
-      width: 100%;
-      aspect-ratio: 16/10;
-      display: block;
-      object-fit: cover;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #d9edfc, #ffe5ef)
-    }
-
-    .video-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 3px 2px
-    }
-
-    .video-meta strong {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
-      font-size: 1.1rem
-    }
-
-    .duration {
-      font-size: .75rem;
-      color: #67839b;
-      background: #e7f2fb;
-      padding: 6px 10px;
-      border-radius: 20px
     }
 
     .game-card {
@@ -653,12 +613,6 @@
 
       .polaroid:nth-child(even) {
         transform: rotate(2deg)
-      }
-
-      .videos {
-        grid-template-columns: 1fr;
-        max-width: 470px;
-        gap: 17px
       }
 
       .playfield {
@@ -2268,7 +2222,35 @@
     }
 
     .card-reveal.open {
-      display: flex
+      display: flex;
+      animation: revealBackdrop .35s ease both;
+      overflow: hidden;
+      isolation: isolate
+    }
+
+    .card-reveal.open:before,
+    .card-reveal.open:after {
+      content: '✦  ✧  ✨  ✧  ✦';
+      position: absolute;
+      inset: -20%;
+      display: grid;
+      place-items: center;
+      color: #fff2b8;
+      font-size: clamp(2rem, 7vw, 5rem);
+      letter-spacing: clamp(12px, 5vw, 55px);
+      text-shadow: 0 0 18px #fff, 0 0 45px #b58cff;
+      animation: legendarySpin 12s linear infinite;
+      pointer-events: none;
+      z-index: -1
+    }
+
+    .card-reveal.open:after {
+      content: '✧     ✦     ✧     ✦     ✧';
+      color: #a9e7ff;
+      font-size: clamp(1.2rem, 4vw, 3rem);
+      animation-duration: 8s;
+      animation-direction: reverse;
+      transform: scale(1.3)
     }
 
     .reveal-inner {
@@ -2280,7 +2262,8 @@
     .reveal-inner .photo-card {
       padding: 10px;
       border-radius: 25px;
-      box-shadow: 0 0 25px #fff0a9, 0 0 75px #c7a2ffb5
+      box-shadow: 0 0 25px #fff0a9, 0 0 75px #c7a2ffb5, 0 0 120px #8adfff88;
+      animation: legendaryCardPulse 1.5s ease-in-out infinite alternate
     }
 
     .reveal-inner .photo-card img {
@@ -2295,7 +2278,72 @@
 
     .reveal-sub {
       color: #d9dffb;
-      font-size: .9rem
+      font-size: .9rem;
+      line-height: 1.6
+    }
+
+    .reveal-next {
+      margin-top: 20px;
+      min-width: 165px;
+      border: 1px solid #fff8d6;
+      background: linear-gradient(105deg, #f3d27d, #c49cff 55%, #83d9f4);
+      color: #292044;
+      box-shadow: 0 0 18px #ffe69b99, 0 0 38px #b68bff77;
+      animation: nextButtonGlow 1.4s ease-in-out infinite alternate
+    }
+
+    .reveal-confetti {
+      position: absolute;
+      top: -18px;
+      width: 9px;
+      height: 15px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 5;
+      animation: confettiFall var(--fall, 2.6s) linear forwards;
+      animation-delay: var(--delay, 0s)
+    }
+
+    @keyframes revealBackdrop {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes legendarySpin {
+      to {
+        rotate: 360deg
+      }
+    }
+
+    @keyframes legendaryCardPulse {
+      from {
+        transform: translateY(0) scale(1);
+        filter: brightness(1)
+      }
+
+      to {
+        transform: translateY(-5px) scale(1.025);
+        filter: brightness(1.12)
+      }
+    }
+
+    @keyframes nextButtonGlow {
+      to {
+        transform: translateY(-2px);
+        box-shadow: 0 0 26px #ffe69b, 0 0 48px #b68bff99
+      }
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(760deg);
+        opacity: 0
+      }
     }
 
     @keyframes revealPop {
@@ -2495,36 +2543,17 @@
             alt="Foto kenangan 4">
           <div class="caption">just because ♡</div>
         </button>
-        <button class="polaroid" data-index="4"><span class="tape"></span><img class="photo" src="assets/foto5.jpg"
-            alt="Foto kenangan 5">
-          <div class="caption">my cute person</div>
-        </button>
+
+        <!-- TAMBAH FOTO ALBUM DI SINI:
+             Duplikat satu blok <button class="polaroid"> di atas.
+             Ganti data-index menjadi 4, 5, 6, ... secara berurutan.
+             Ganti src menjadi assets/foto5.jpg, assets/foto6.jpg, ...
+             Samakan juga urutannya pada array photoFiles di bagian JavaScript bawah. -->
       </div>
-      <div class="screen-action"><button class="pill" type="button" data-go="2">Next: little videos ♡</button></div>
+      <div class="screen-action"><button class="pill" type="button" data-go="2">Next · Cosmic Valley ✦</button></div>
     </section>
 
-    <section id="videos" class="screen" data-step="2">
-      <div class="section-head">
-        <div class="kicker">moving memories</div>
-        <h2>A Few Seconds of You 🩵</h2>
-        <p>Little clips, lovely memories.</p>
-      </div>
-      <div class="videos">
-        <article class="video-card"><video controls playsinline preload="metadata">
-            <source src="assets/video1.mp4" type="video/mp4">Browser kamu tidak mendukung video.
-          </video>
-          <div class="video-meta"><strong>my favorite person 1</strong><span class="duration">00:04</span></div>
-        </article>
-        <article class="video-card"><video controls playsinline preload="metadata">
-            <source src="assets/video2.mp4" type="video/mp4">Browser kamu tidak mendukung video.
-          </video>
-          <div class="video-meta"><strong>my favorite person 2</strong><span class="duration">00:07</span></div>
-        </article>
-      </div>
-      <div class="screen-action"><button class="pill" type="button" data-go="3">Next: a little game ♡</button></div>
-    </section>
-
-    <section id="game" class="screen" data-step="3">
+    <section id="game" class="screen" data-step="2">
       <div class="section-head">
         <div class="kicker">your little universe</div>
         <h2>Cosmic Valley ✦</h2>
@@ -2603,8 +2632,8 @@
           <div class="panel-title">
             <h3>Memory Gallery</h3><span class="muted">Every card is LEGENDARY ✨</span>
           </div>
-          <p class="muted">Harvesting has a chance to reveal one of the five photo memories. Every photo is legendary,
-            with its own glowing frame design. Duplicate cards add to your collection count.</p>
+          <p class="muted">Harvesting has a chance to reveal one of the four photo memories. All four cards are
+            LEGENDARY, each with its own glowing frame design. Duplicate cards add to your collection count.</p>
           <div class="collection-grid" id="collectionGrid"></div>
         </div>
 
@@ -2616,14 +2645,15 @@
         </div>
         <div class="game-toast" id="gameToast" role="status"></div>
       </div>
+      <div class="screen-action"><button class="pill" type="button" data-go="3">Next · A little note 💗</button></div>
       <div class="screen-action"><button class="pill" data-go="0">Back to the beginning ↺</button></div>
     </section>
 
-    <section id="message" class="screen" data-step="4">
+    <section id="message" class="screen" data-step="3">
       <div class="note">
         <div style="font-size:2rem">💗 🩵</div>
         <h2>A little note for you</h2>
-        <p>Maybe this is just a small collection of photos and videos, but I made it with a warm thought of you. Thank
+        <p>Maybe this is just a small collection of photos, but I made it with a warm thought of you. Thank
           you for being someone who makes ordinary moments feel a little more special</p>
         <p style="margin-top:18px;font-family:'Playfair Display',serif;font-style:italic">— someone who thinks you're
           special ♡</p>
@@ -2636,12 +2666,12 @@
     <div class="step-progress">
       <strong id="stepLabel" aria-live="polite"></strong>
       <div class="step-dots" id="stepDots" aria-hidden="true">
-        <span class="current"></span><span></span><span></span><span></span><span></span>
+        <span class="current"></span><span></span><span></span><span></span>
       </div>
     </div>
   </nav>
 
-  <footer>made with ♡ just for you</footer>
+  <footer>made with ♡ just for annetta</footer>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <div class="modal-inner">
@@ -2655,17 +2685,22 @@
 
   <div class="card-reveal" id="cardReveal">
     <div class="reveal-inner" id="revealInner"></div>
-  </div>\n<div class="plant-picker" id="plantPicker" role="dialog" aria-modal="true">
+  </div>
+  <div class="plant-picker" id="plantPicker" role="dialog" aria-modal="true">
     <div class="plant-picker-box">
       <h3>Choose a seed 🌱</h3>
       <p class="muted">Choose which little plant you want to grow.</p>
       <div class="plant-choice-list" id="plantChoiceList"></div><button class="picker-close" id="closePlantPicker">Maybe
         later</button>
     </div>
-  </div>\n<audio id="cardDropSfx" src="assets/sfx1.mp3" preload="auto"></audio>
+  </div>
+  <audio id="cardDropSfx" src="assets/sfx1.mp3" preload="auto"></audio>
 
   <script>
-    const photoFiles = ['assets/foto1.jpg', 'assets/foto2.jpg', 'assets/foto3.jpg', 'assets/foto4.jpg', 'assets/foto5.jpg'];
+    // DAFTAR FOTO UTAMA UNTUK MODAL ALBUM + KARTU LEGENDARY COSMIC VALLEY.
+    // Tambahkan path foto baru di akhir array ini, misalnya 'assets/foto5.jpg'.
+    // Pastikan file benar-benar ada di folder assets dan urutannya sama dengan foto album di atas.
+    const photoFiles = ['assets/foto1.jpg', 'assets/foto2.jpg', 'assets/foto3.jpg', 'assets/foto4.jpg'];
     const modal = document.getElementById('modal'), modalImage = document.getElementById('modalImage'), modalCount = document.getElementById('modalCount');
     let currentPhoto = 0;
     function showPhoto(i) { currentPhoto = (i + photoFiles.length) % photoFiles.length; modalImage.src = photoFiles[currentPhoto]; modalCount.textContent = `${currentPhoto + 1} / ${photoFiles.length}`; modal.classList.add('open'); document.body.style.overflow = 'hidden' }
@@ -2677,56 +2712,61 @@
     modal.addEventListener('click', e => { if (e.target === modal) closePhoto() });
     document.addEventListener('keydown', e => { if (!modal.classList.contains('open')) return; if (e.key === 'Escape') closePhoto(); if (e.key === 'ArrowLeft') showPhoto(currentPhoto - 1); if (e.key === 'ArrowRight') showPhoto(currentPhoto + 1) });
     document.getElementById('openAlbum').addEventListener('click', () => showStep(1));
-    document.getElementById('enterCosmicValley').addEventListener('click', () => showStep(3));
+    document.getElementById('enterCosmicValley').addEventListener('click', () => showStep(2));
 
-    // Try autoplay when the page opens. Some browsers block autoplay with sound.
-    const music = document.getElementById('bgMusic'), musicToggle = document.getElementById('musicToggle'), musicLabel = document.getElementById('musicLabel');
+    // Satu lagu untuk seluruh halaman: otomatis diputar dan mengulang.
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicLabel = document.getElementById('musicLabel');
+
     async function playMusic() {
       try {
         await music.play();
         musicToggle.classList.add('playing');
-        musicLabel.textContent = 'Now Playing';
+        musicLabel.textContent = 'Music playing';
       } catch (e) {
-        musicLabel.textContent = 'Tap anywhere to play';
+        musicLabel.textContent = 'Tap to play music';
       }
     }
+
+    // 1. Coba putar otomatis saat halaman selesai dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      playMusic();
+    });
+
+    // 2. Cadangan: Putar otomatis saat pengguna pertama kali menyentuh/mengklik layar
+    const startOnInteraction = () => {
+      if (music.paused) {
+        playMusic();
+      }
+      // Hapus listener setelah berhasil diputar agar tidak berulang
+      document.removeEventListener('click', startOnInteraction);
+      document.removeEventListener('touchstart', startOnInteraction);
+    };
+
+    document.addEventListener('click', startOnInteraction);
+    document.addEventListener('touchstart', startOnInteraction);
+
+
     function pauseMusic() {
       music.pause();
       musicToggle.classList.remove('playing');
-      musicLabel.textContent = 'Play our song';
+      musicLabel.textContent = 'Music paused';
     }
 
-    // Cosmic Valley uses its own soundtrack; every other screen uses the album song.
-    let activeMusicTrack = 'assets/song.mp3';
+    // Tidak ada soundtrack terpisah saat masuk ke Cosmic Valley.
     function setMusicForScreen(stepIndex) {
-      const nextTrack = stepIndex === 3 ? 'assets/song2.mp3' : 'assets/song.mp3';
-      if (activeMusicTrack === nextTrack) return;
-
-      const shouldResume = !music.paused;
-      activeMusicTrack = nextTrack;
-      music.src = nextTrack;
-      music.load();
-
-      if (shouldResume) playMusic();
-      else {
-        musicToggle.classList.remove('playing');
-        musicLabel.textContent = 'Play our song';
-      }
+      // Lagu utama tetap sama di semua layar.
     }
 
-    // Attempt immediately; if blocked, the first interaction anywhere starts the music.
+    // Coba putar otomatis saat halaman dibuka. Jika browser memblokir autoplay,
+    // pengguna dapat memulainya melalui tombol musik.
     playMusic();
-    function startMusicOnFirstInteraction() {
-      if (music.paused) playMusic();
-      document.removeEventListener('pointerdown', startMusicOnFirstInteraction);
-      document.removeEventListener('keydown', startMusicOnFirstInteraction);
-    }
-    document.addEventListener('pointerdown', startMusicOnFirstInteraction, { once: true });
-    document.addEventListener('keydown', startMusicOnFirstInteraction, { once: true });
 
-    musicToggle.addEventListener('click', (event) => {
+    musicToggle.addEventListener('click', async (event) => {
       event.stopPropagation();
-      music.paused ? playMusic() : pauseMusic();
+      if (music.paused) await playMusic();
+      else pauseMusic();
     });
 
     // Gentle floating hearts in the background.
@@ -2780,8 +2820,41 @@
       const questDefs = [{ id: 'plant3', name: 'Little Gardener', desc: 'Plant 3 crops', target: 3, reward: 35, xp: 20, stat: 'planted' }, { id: 'harvest3', name: 'First Harvests', desc: 'Harvest 3 crops', target: 3, reward: 45, xp: 25, stat: 'harvests' }, { id: 'sell2', name: 'Market Day', desc: 'Sell produce 2 times', target: 2, reward: 40, xp: 20, stat: 'sales' }, { id: 'care3', name: 'Best Dino Friend', desc: 'Care for your dino 3 times', target: 3, reward: 35, xp: 25, stat: 'care' }];
       function renderQuests() { document.getElementById('questList').innerHTML = questDefs.map(q => { const done = state.stats[q.stat] >= q.target, claimed = !!state.claimed[q.id]; return `<div class="quest"><div><strong>${q.name}</strong><small>${q.desc} · ${Math.min(state.stats[q.stat], q.target)}/${q.target}</small></div><button data-quest="${q.id}" ${!done || claimed ? 'disabled' : ''}>${claimed ? 'Claimed ✓' : `Claim +${q.reward} 🪙`}</button></div>` }).join('') }
       function renderAll() { document.getElementById('coinCount').textContent = state.coins; document.getElementById('xpCount').textContent = state.xp; document.getElementById('seedCount').textContent = seedCount(); document.getElementById('levelLabel').textContent = `Valley Keeper · Level ${state.level}`; renderFarm(); renderPet(); renderCards(); renderQuests(); save() }
-      function revealCard() { const i = Math.floor(Math.random() * photoFiles.length); state.cards[i] = (state.cards[i] || 0) + 1; const sfx = document.getElementById('cardDropSfx'); if (sfx) { try { sfx.currentTime = 0; const play = sfx.play(); if (play && play.catch) play.catch(() => { }) } catch (e) { } } const box = document.getElementById('cardReveal'), inner = document.getElementById('revealInner'); inner.innerHTML = `<div class="photo-card"><img src="${photoFiles[i]}" alt="Legendary photo card"></div><div class="reveal-title">LEGENDARY MEMORY ✨</div><div class="reveal-sub">You discovered Memory ${i + 1}! ${state.cards[i] > 1 ? 'Duplicate · collection count +1' : 'A new precious memory has joined your gallery.'}</div><button class="pill" id="closeReveal" style="margin-top:18px">Beautiful! ♡</button>`; box.classList.add('open'); document.getElementById('closeReveal').onclick = () => box.classList.remove('open'); renderCards() }
-      document.getElementById('cardReveal').addEventListener('click', e => { if (e.target.id === 'cardReveal') e.currentTarget.classList.remove('open') });
+      function launchLegendaryConfetti(box) {
+        box.querySelectorAll('.reveal-confetti').forEach(node => node.remove());
+        const pieces = 90;
+        for (let n = 0; n < pieces; n++) {
+          const bit = document.createElement('i');
+          bit.className = 'reveal-confetti';
+          bit.style.left = Math.random() * 100 + '%';
+          bit.style.background = ['#ffe69b', '#c7a2ff', '#8adfff', '#ff9fc9', '#b7ffd9'][n % 5];
+          bit.style.setProperty('--fall', (1.8 + Math.random() * 2.2) + 's');
+          bit.style.setProperty('--delay', (Math.random() * .7) + 's');
+          bit.style.setProperty('--drift', (Math.random() * 220 - 110) + 'px');
+          bit.style.transform = `rotate(${Math.random() * 180}deg)`;
+          box.appendChild(bit);
+          bit.addEventListener('animationend', () => bit.remove(), { once: true });
+        }
+      }
+      function closeCardReveal() {
+        const box = document.getElementById('cardReveal');
+        box.classList.remove('open');
+        box.querySelectorAll('.reveal-confetti').forEach(node => node.remove());
+      }
+      function revealCard() {
+        const i = Math.floor(Math.random() * photoFiles.length);
+        state.cards[i] = (state.cards[i] || 0) + 1;
+        const sfx = document.getElementById('cardDropSfx');
+        if (sfx) { try { sfx.currentTime = 0; const play = sfx.play(); if (play && play.catch) play.catch(() => { }); } catch (e) { } }
+        const box = document.getElementById('cardReveal');
+        const inner = document.getElementById('revealInner');
+        inner.innerHTML = `<div class="reveal-inner-content"><div class="reveal-title">✦ LEGENDARY! ✦</div><div class="photo-card"><img src="${photoFiles[i]}" alt="Legendary photo card ${i + 1}"></div><div class="reveal-title">MEMORY ${String(i + 1).padStart(2, '0')} ✨</div><div class="reveal-sub">${state.cards[i] > 1 ? 'Duplicate discovered · collection count +1' : 'A new precious memory has joined your gallery.'}<br>Rarity: LEGENDARY · ${photoFiles.length}/${photoFiles.length} cards are Legendary</div><button class="pill reveal-next" id="nextReveal" type="button">Next ✨</button></div>`;
+        box.classList.add('open');
+        launchLegendaryConfetti(box);
+        document.getElementById('nextReveal').onclick = closeCardReveal;
+        renderCards();
+      }
+      document.getElementById('cardReveal').addEventListener('click', e => { if (e.target.id === 'cardReveal') closeCardReveal(); });
       document.querySelectorAll('.game-tab').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.game-tab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.game-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.tab)) }));
       let pendingPlantIndex = null;
       function openPlantPicker(idx) { if (seedCount() < 1) { toast('No seeds left. Buy seeds from Seed Market.'); return } pendingPlantIndex = idx; document.getElementById('plantChoiceList').innerHTML = crops.map(c => { const owned = seedCount(c.id); return `<button class="plant-choice" data-choose-crop="${c.id}" ${owned < 1 ? 'disabled title="You do not own this seed"' : ''}><span class="choice-emoji">${c.emoji}</span><span><strong>${c.name}</strong><small>${owned} seed(s) owned · Grow ${Math.round(c.time / 1000)} sec · Sell for ${c.sell} coins · +${c.xp} XP</small></span></button>` }).join(''); document.getElementById('plantPicker').classList.add('open') }
@@ -2802,18 +2875,15 @@
       window.addEventListener('beforeunload', save);
     })();
 
-
-    // Keep video playback mutually exclusive.
-    document.querySelectorAll('video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('video').forEach(other => { if (other !== v) other.pause() })));
   </script>
 
   <script>
     // Guided flow: the fixed dots only indicate the current screen.
     // Navigation actions stay inside each screen to avoid duplicate controls.
+    // Alur halaman tanpa video: Hero → Album Foto → Cosmic Valley → Pesan.
     const guidedScreens = [
       document.querySelector('.hero.screen'),
       document.getElementById('memories'),
-      document.getElementById('videos'),
       document.getElementById('game'),
       document.getElementById('message')
     ];
