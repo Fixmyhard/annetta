@@ -2835,7 +2835,16 @@
     // DAFTAR FOTO UTAMA UNTUK MODAL ALBUM + KARTU LEGENDARY COSMIC VALLEY.
     // Tambahkan path foto baru di akhir array ini, misalnya 'assets/foto5.jpg'.
     // Pastikan file benar-benar ada di folder assets dan urutannya sama dengan foto album di atas.
-    const photoFiles = ['assets/foto1.jpg', 'assets/foto2.jpg', 'assets/foto3.jpg', 'assets/foto4.jpg', 'assets/foto5.jpg'];
+    const photoFiles = [
+      'assets/foto1.jpg',
+      'assets/foto2.jpg',
+      'assets/foto3.jpg',
+      'assets/foto4.jpg',
+      'assets/foto5.jpg',
+      'assets/foto6.jpg',
+      'assets/foto7.jpg',
+      'assets/foto8.jpg'
+    ];
     const modal = document.getElementById('modal'), modalImage = document.getElementById('modalImage'), modalCount = document.getElementById('modalCount');
     let currentPhoto = 0;
     function showPhoto(i) { currentPhoto = (i + photoFiles.length) % photoFiles.length; modalImage.src = photoFiles[currentPhoto]; modalCount.textContent = `${currentPhoto + 1} / ${photoFiles.length}`; modal.classList.add('open'); document.body.style.overflow = 'hidden' }
