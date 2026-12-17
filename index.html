@@ -2380,6 +2380,110 @@
 
 
 
+
+    /* Inventory, workshop, and late-game crop expansion */
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px
+    }
+
+    .inventory-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px;
+      border: 1px solid #ffffff20;
+      border-radius: 15px;
+      background: #ffffff0b;
+      min-width: 0
+    }
+
+    .inventory-item .item-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0
+    }
+
+    .inventory-item .item-copy {
+      flex: 1;
+      min-width: 0
+    }
+
+    .inventory-item strong {
+      display: block;
+      color: #fff;
+      font-size: .9rem
+    }
+
+    .inventory-item small {
+      display: block;
+      color: #bac5e7;
+      line-height: 1.45;
+      margin-top: 3px
+    }
+
+    .inventory-item button {
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      background: linear-gradient(100deg, #9d91ed, #e18cbd);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0
+    }
+
+    .inventory-item button:disabled {
+      opacity: .4;
+      cursor: not-allowed
+    }
+
+    .inventory-empty {
+      padding: 18px;
+      border: 1px dashed #aebaff55;
+      border-radius: 14px;
+      color: #bac5e7;
+      text-align: center;
+      grid-column: 1/-1
+    }
+
+    .workshop {
+      margin-top: 16px;
+      padding: 15px;
+      border: 1px solid #e8c68c55;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #8b6b3c22, #9d91ed18)
+    }
+
+    .workshop h4 {
+      margin: 0 0 6px;
+      color: #ffe5ae;
+      font: 500 1.2rem 'Playfair Display'
+    }
+
+    .workshop p {
+      margin: 0 0 10px;
+      color: #c8cce6;
+      font-size: .84rem;
+      line-height: 1.55
+    }
+
+    .crop-locked {
+      opacity: .72;
+      border-style: dashed !important
+    }
+
+    .crop-locked .seed {
+      filter: grayscale(1)
+    }
+
+    @media(max-width:600px) {
+      .inventory-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
     @media (max-width:700px) {
       #game .plot-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2547,7 +2651,18 @@
             alt="Foto kenangan 5">
           <div class="caption">my favorite person</div>
         </button>
-
+        <button class="polaroid" data-index="5"><span class="tape"></span><img class="photo" src="assets/foto6.jpg"
+            alt="Foto kenangan 6">
+          <div class="caption">one of a kind</div>
+        </button>
+        <button class="polaroid" data-index="6"><span class="tape"></span><img class="photo" src="assets/foto7.jpg"
+            alt="Foto kenangan 7">
+          <div class="caption">forever in my memories</div>
+        </button>
+        <button class="polaroid" data-index="7"><span class="tape"></span><img class="photo" src="assets/foto8.jpg"
+            alt="Foto kenangan 8">
+          <div class="caption">a little piece of happiness</div>
+        </button>
         <!-- TAMBAH FOTO ALBUM DI SINI:
              Duplikat satu blok <button class="polaroid"> di atas.
              Ganti data-index menjadi 4, 5, 6, ... secara berurutan.
@@ -2572,8 +2687,9 @@
               <b id="seedCount">3</b> seeds</span></div>
         </div>
         <div class="game-tabs"><button class="game-tab active" data-tab="farm">🌿 Farm</button><button class="game-tab"
-            data-tab="pet">🦕 Dino</button><button class="game-tab" data-tab="collection">💎 Photo cards <b
-              id="cardCount">0</b></button><button class="game-tab" data-tab="quests">📜 Quests</button></div>
+            data-tab="inventory">🎒 Inventory</button><button class="game-tab" data-tab="pet">🦕 Dino</button><button
+            class="game-tab" data-tab="collection">💎 Photo cards <b id="cardCount">0</b></button><button
+            class="game-tab" data-tab="quests">📜 Quests</button></div>
 
         <div class="game-panel active" id="panel-farm">
           <div class="panel-title">
@@ -2593,8 +2709,23 @@
           <div class="shop-row" id="seedShop"></div>
           <div class="inventory-bar"><span id="produceInventory">Harvest basket: empty</span><button class="action-btn"
               id="sellProduce">Sell harvest</button></div>
-          <p class="muted" style="margin:12px 2px 0">Crops grow in real time, even while you're away. Watering helps
-            them grow faster. Harvesting gives produce and XP; coins come from selling produce or completing quests.</p>
+          <div class="workshop" id="workshopBox" hidden>
+            <h4>✨ Cosmic Workshop · Unlocked at Plot 9</h4>
+            <p>Turn your harvest into Lunar Fertilizer. It gives one growing crop an instant 25% growth boost.</p>
+            <div class="inventory-bar"><span id="fertilizerCount">🧪 Lunar Fertilizer: 0</span><button
+                class="action-btn" id="craftFertilizer">Craft · 2 🫐 + 1 🥕</button></div>
+          </div>
+          <p class="muted" style="margin:12px 2px 0">Crops grow in real time, even while you're away. Harvest them to
+            sell for coins or use them from your Inventory to care for your dino.</p>
+        </div>
+
+        <div class="game-panel" id="panel-inventory">
+          <div class="panel-title">
+            <h3>Adventurer's Inventory</h3><span class="muted">Seeds · Harvest · Useful items</span>
+          </div>
+          <p class="muted">Harvested plants are not only for selling. Use them to feed or cheer up your dinosaur and
+            earn care growth.</p>
+          <div class="inventory-grid" id="inventoryGrid"></div>
         </div>
 
         <div class="game-panel" id="panel-pet">
@@ -2794,20 +2925,25 @@
       'use strict';
       const KEY = 'cosmic_valley_save_v1';
       const crops = [
-        { id: 'moonberry', name: 'Moonberry', emoji: '🫐', cost: 8, sell: 22, xp: 12, time: 45000 },
-        { id: 'starcarrot', name: 'Star Carrot', emoji: '🥕', cost: 12, sell: 34, xp: 17, time: 90000 },
-        { id: 'nebula', name: 'Nebula Bloom', emoji: '🌷', cost: 18, sell: 52, xp: 24, time: 150000 }
+        { id: 'moonberry', name: 'Moonberry', emoji: '🫐', cost: 8, sell: 22, xp: 12, time: 45000, use: { hunger: 18, happy: 0, careXp: 5 }, useText: 'Feed dino · +18 hunger, +5 care XP' },
+        { id: 'starcarrot', name: 'Star Carrot', emoji: '🥕', cost: 12, sell: 34, xp: 17, time: 90000, use: { hunger: 12, happy: 8, careXp: 7 }, useText: 'Snack · +12 hunger, +8 happiness' },
+        { id: 'nebula', name: 'Nebula Bloom', emoji: '🌷', cost: 18, sell: 52, xp: 24, time: 150000, use: { hunger: 0, happy: 20, careXp: 10 }, useText: 'Cheer dino · +20 happiness, +10 care XP' },
+        { id: 'crystalpear', name: 'Crystal Pear', emoji: '🍐', cost: 34, sell: 88, xp: 34, time: 240000, plotRequirement: 12, use: { hunger: 35, happy: 5, careXp: 12 }, useText: 'Rare treat · +35 hunger, +12 care XP' },
+        { id: 'stardust', name: 'Stardust Mushroom', emoji: '🍄', cost: 42, sell: 110, xp: 42, time: 300000, plotRequirement: 12, use: { hunger: 10, happy: 20, careXp: 18 }, useText: 'Magic snack · +10 hunger, +20 happiness' },
+        { id: 'aurora', name: 'Aurora Orchid', emoji: '🪷', cost: 55, sell: 145, xp: 52, time: 360000, plotRequirement: 12, use: { hunger: 0, happy: 35, careXp: 22 }, useText: 'Rare flower · +35 happiness, +22 care XP' }
       ];
-      const plotUnlocks = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-      const blank = () => ({ coins: 120, xp: 0, level: 1, seeds: { moonberry: 3, starcarrot: 0, nebula: 0 }, produce: {}, plots: Array.from({ length: 9 }, (_, i) => ({ unlocked: i === 0, crop: null, plantedAt: 0, wateredAt: 0 })), pet: { careXp: 0, hunger: 75, happy: 75, lastCare: Date.now() }, cards: {}, stats: { harvests: 0, sales: 0, care: 0, planted: 0 }, claimed: {}, lastSeen: Date.now() });
+      const plotUnlocks = Array.from({ length: 12 }, (_, i) => i + 1);
+      const blank = () => ({ coins: 120, xp: 0, level: 1, seeds: { moonberry: 3, starcarrot: 0, nebula: 0, crystalpear: 0, stardust: 0, aurora: 0 }, produce: {}, fertilizer: 0, plots: Array.from({ length: 12 }, (_, i) => ({ unlocked: i === 0, crop: null, plantedAt: 0, wateredAt: 0 })), pet: { careXp: 0, hunger: 75, happy: 75, lastCare: Date.now() }, cards: {}, stats: { harvests: 0, sales: 0, care: 0, planted: 0 }, claimed: {}, lastSeen: Date.now() });
       let state = load();
-      function load() { try { const raw = JSON.parse(localStorage.getItem(KEY)); if (!raw) return blank(); const base = blank(); const seeds = typeof raw.seeds === 'number' ? { moonberry: raw.seeds, starcarrot: 0, nebula: 0 } : { ...base.seeds, ...(raw.seeds || {}) }; return { ...base, ...raw, seeds, pet: { ...base.pet, ...raw.pet }, stats: { ...base.stats, ...raw.stats }, plots: base.plots.map((p, i) => ({ ...p, ...(raw.plots?.[i] || {}) })), produce: raw.produce || {}, cards: raw.cards || {}, claimed: raw.claimed || {} } } catch (e) { return blank() } }
+      function load() { try { const raw = JSON.parse(localStorage.getItem(KEY)); if (!raw) return blank(); const base = blank(); const seeds = typeof raw.seeds === 'number' ? { ...base.seeds, moonberry: raw.seeds } : { ...base.seeds, ...(raw.seeds || {}) }; return { ...base, ...raw, seeds, fertilizer: Math.max(0, Number(raw.fertilizer) || 0), pet: { ...base.pet, ...raw.pet }, stats: { ...base.stats, ...raw.stats }, plots: base.plots.map((p, i) => ({ ...p, ...(raw.plots?.[i] || {}) })), produce: { ...base.produce, ...(raw.produce || {}) }, cards: raw.cards || {}, claimed: raw.claimed || {} } } catch (e) { return blank() } }
       function save() { state.lastSeen = Date.now(); localStorage.setItem(KEY, JSON.stringify(state)) }
       function levelFor(xp) { return Math.floor(xp / 100) + 1 }
       function seedCount(id) { return id ? Math.max(0, Number(state.seeds[id]) || 0) : crops.reduce((sum, c) => sum + Math.max(0, Number(state.seeds[c.id]) || 0), 0) }
       function addSeeds(id, amount) { state.seeds[id] = (Number(state.seeds[id]) || 0) + amount }
-      function addXp(n) { state.xp += n; const old = state.level; state.level = levelFor(state.xp); if (state.level > old) { for (let l = old + 1; l <= state.level; l++) { state.coins += 25; addSeeds('moonberry', 2); toast(`Level ${l}! +25 coins and +2 Moonberry seeds 🫐`) } unlockPlots() } }
+      function addXp(n) { state.xp += n; const old = state.level; state.level = levelFor(state.xp); if (state.level > old) { for (let l = old + 1; l <= state.level; l++) { state.coins += 25; addSeeds('moonberry', 2); toast(`Level ${l}! +25 coins and +2 Moonberry seeds 🫐`) } unlockPlots(); if (old < 9 && state.level >= 9) toast('✨ Cosmic Workshop unlocked! Visit your Farm.'); if (old < 12 && state.level >= 12) toast('🌌 All 12 plots unlocked! Rare seeds are now available.') } }
       function unlockPlots() { state.plots.forEach((p, i) => { if (i === 0) return; const needed = plotUnlocks[i]; if (state.level >= needed) p.unlocked = true }) }
+      function unlockedPlotCount() { return state.plots.filter(p => p.unlocked).length }
+      function cropUnlocked(c) { return !c.plotRequirement || unlockedPlotCount() >= c.plotRequirement }
       function toast(msg) { const el = document.getElementById('gameToast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 3000) }
       function fmtTime(ms) { if (ms <= 0) return 'Ready!'; const s = Math.ceil(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s` }
       function cropById(id) { return crops.find(c => c.id === id) }
@@ -2816,14 +2952,42 @@
         if (!p.unlocked) return `<div class="plot locked"><div style="font-size:1.5rem">🔒</div><strong>Plot ${i + 1}</strong><small>Unlock at Level ${plotUnlocks[i]}</small></div>`;
         if (!p.crop) return `<div class="plot"><div class="plot-top"><span>Plot ${i + 1}</span><span>🌱 Empty</span></div><div class="crop-emoji">🟫</div><div class="crop-name">Ready for planting</div><button data-plant="${i}" ${seedCount() < 1 ? 'disabled title="Buy seeds from Seed Market first"' : ''}>${seedCount() < 1 ? 'No seeds available' : 'Choose seed'}</button></div>`;
         const c = cropById(p.crop), g = growth(p), ready = g >= 1, stage = g < .25 ? '🌱' : g < .65 ? '🌿' : g < 1 ? '🌳' : c.emoji;
-        return `<div class="plot ${ready ? 'ready' : ''}"><div class="plot-top"><span>Plot ${i + 1}</span><span>${ready ? '✨ Ready' : 'Growing'}</span></div><div class="crop-emoji">${stage}</div><div class="crop-name">${c.name} · ${Math.floor(g * 100)}%</div><div class="grow-track"><i style="width:${g * 100}%"></i></div>${ready ? `<button data-harvest="${i}">Harvest ✨</button>` : `<button data-water="${i}" ${p.wateredAt >= p.plantedAt ? 'disabled' : ''}>${p.wateredAt >= p.plantedAt ? 'Watered 💧' : 'Water · speed +20%'}</button><small style="text-align:center">${fmtTime(c.time * (1 - (p.wateredAt >= p.plantedAt ? .20 : 0)) - (Date.now() - p.plantedAt))}</small>`}</div>`
+        return `<div class="plot ${ready ? 'ready' : ''}"><div class="plot-top"><span>Plot ${i + 1}</span><span>${ready ? '✨ Ready' : 'Growing'}</span></div><div class="crop-emoji">${stage}</div><div class="crop-name">${c.name} · ${Math.floor(g * 100)}%</div><div class="grow-track"><i style="width:${g * 100}%"></i></div>${ready ? `<button data-harvest="${i}">Harvest ✨</button>` : `<button data-water="${i}" ${p.wateredAt >= p.plantedAt ? 'disabled' : ''}>${p.wateredAt >= p.plantedAt ? 'Watered 💧' : 'Water · speed +20%'}</button>${state.fertilizer > 0 ? `<button data-fertilize="${i}" style="margin-top:5px;background:#b8a6ed;color:#30264f">Use fertilizer 🧪</button>` : ''}<small style="text-align:center">${fmtTime(c.time * (1 - (p.wateredAt >= p.plantedAt ? .20 : 0)) - (Date.now() - p.plantedAt))}</small>`}</div>`
       }
-      function renderFarm() { unlockPlots(); document.getElementById('plotGrid').innerHTML = state.plots.map(plotMarkup).join(''); document.getElementById('farmSeedCount').textContent = crops.map(c => `${c.emoji} ${seedCount(c.id)}`).join(' · '); document.getElementById('seedInventoryHint').textContent = seedCount() > 0 ? 'Each crop uses its own matching seed' : 'Out of seeds · buy more in Seed Market'; document.querySelector('.seed-inventory').classList.toggle('empty', seedCount() < 1); document.getElementById('seedShop').innerHTML = crops.map(c => `<div class="shop-item"><div class="seed">${c.emoji}</div><strong>${c.name}</strong><small>${c.time / 1000 < 60 ? c.time / 1000 + ' sec' : Math.round(c.time / 60000) + ' min'} · Sell ${c.sell} coins · Owned: ${seedCount(c.id)}</small><button data-buy="${c.id}" ${state.coins < c.cost ? 'disabled title="Not enough coins"' : ''}>Buy seed · ${c.cost} 🪙</button></div>`).join(''); document.getElementById('produceInventory').textContent = 'Harvest basket: ' + (Object.entries(state.produce).filter(x => x[1] > 0).map(([id, n]) => `${cropById(id).emoji} ${cropById(id).name} ×${n}`).join(' · ') || 'empty'); document.getElementById('sellProduce').disabled = !Object.values(state.produce).some(n => n > 0) }
+      function renderFarm() {
+        unlockPlots();
+        document.getElementById('plotGrid').innerHTML = state.plots.map(plotMarkup).join('');
+        document.getElementById('farmSeedCount').textContent = crops.map(c => `${c.emoji} ${seedCount(c.id)}`).join(' · ');
+        document.getElementById('seedInventoryHint').textContent = seedCount() > 0 ? 'Each crop uses its own matching seed' : 'Out of seeds · buy more in Seed Market';
+        document.querySelector('.seed-inventory').classList.toggle('empty', seedCount() < 1);
+        document.getElementById('seedShop').innerHTML = crops.map(c => {
+          const unlocked = cropUnlocked(c);
+          const requirement = c.plotRequirement ? `Unlock after all ${c.plotRequirement} plots are open` : `${Math.round(c.time / 1000)} sec · Sell ${c.sell} coins · Owned: ${seedCount(c.id)}`;
+          return `<div class="shop-item ${unlocked ? '' : 'crop-locked'}"><div class="seed">${unlocked ? c.emoji : '🔒'}</div><strong>${c.name}</strong><small>${unlocked ? requirement : requirement}</small>${unlocked ? `<button data-buy="${c.id}" ${state.coins < c.cost ? 'disabled title="Not enough coins"' : ''}>Buy seed · ${c.cost} 🪙</button>` : `<button disabled>Locked · Farm 12/12</button>`}</div>`;
+        }).join('');
+        document.getElementById('produceInventory').textContent = 'Harvest basket: ' + (Object.entries(state.produce).filter(x => x[1] > 0).map(([id, n]) => { const c = cropById(id); return c ? `${c.emoji} ${c.name} ×${n}` : '' }).filter(Boolean).join(' · ') || 'empty');
+        document.getElementById('sellProduce').disabled = !Object.values(state.produce).some(n => n > 0);
+        const workshop = document.getElementById('workshopBox');
+        workshop.hidden = unlockedPlotCount() < 9;
+        document.getElementById('fertilizerCount').textContent = `🧪 Lunar Fertilizer: ${state.fertilizer || 0} · Moonberry ${seedCount('moonberry') ? '' : ''}`;
+        document.getElementById('craftFertilizer').disabled = (state.produce.moonberry || 0) < 2 || (state.produce.starcarrot || 0) < 1;
+      }
+      function renderInventory() {
+        const items = [];
+        for (const c of crops) {
+          const seeds = seedCount(c.id), harvest = Number(state.produce[c.id]) || 0, unlocked = cropUnlocked(c);
+          if (seeds > 0 || harvest > 0 || !unlocked) {
+            items.push(`<div class="inventory-item"><span class="item-icon">${unlocked ? c.emoji : '🔒'}</span><span class="item-copy"><strong>${c.name}</strong><small>${unlocked ? `Seeds: ${seeds} · Harvest: ${harvest}<br>${c.useText}` : 'Rare crop · Unlock when all 12 farm plots are open'}</small></span>${unlocked && harvest > 0 ? `<button data-use-crop="${c.id}">Use ×1</button>` : ''}</div>`);
+          }
+        }
+        items.push(`<div class="inventory-item"><span class="item-icon">🧪</span><span class="item-copy"><strong>Lunar Fertilizer</strong><small>${state.fertilizer || 0} available · Use on a growing crop from the Farm tab.</small></span></div>`);
+        document.getElementById('inventoryGrid').innerHTML = items.join('') || '<div class="inventory-empty">Your inventory is empty. Plant and harvest something first! 🌱</div>';
+      }
       function renderPet() { const p = state.pet; const stages = [{ name: 'Tiny Hatchling', min: 0, size: '2.3rem' }, { name: 'Baby Dino', min: 40, size: '3.7rem' }, { name: 'Juvenile Dino', min: 110, size: '5.2rem' }, { name: 'Adult Guardian', min: 230, size: '7rem' }, { name: 'Ancient Giant', min: 400, size: '9rem' }]; let stage = stages.filter(s => p.careXp >= s.min).at(-1); const next = stages.find(s => s.min > p.careXp); const progress = next ? ((p.careXp - stage.min) / (next.min - stage.min)) * 100 : 100; document.getElementById('dinoStage').textContent = stage.name; document.getElementById('dinoLevel').textContent = `Growth level ${stages.indexOf(stage) + 1} · ${p.careXp} care XP`; document.getElementById('dinoMeter').style.width = progress + '%'; document.getElementById('dinoProgress').textContent = next ? `${p.careXp - stage.min} / ${next.min - stage.min} to next stage` : 'Fully grown · Ancient Giant'; const d = document.getElementById('dinoWalker'); d.style.setProperty('--dino-size', stage.size); d.style.fontSize = stage.size; document.getElementById('hungerMeter').style.width = p.hunger + '%'; document.getElementById('happyMeter').style.width = p.happy + '%'; document.getElementById('feedDino').disabled = state.coins < 8; document.getElementById('petSpeech').textContent = p.hunger < 30 ? 'I am hungry… 🍓' : p.happy < 30 ? 'Play with me? 🥺' : 'I love our little valley! ♡' }
       function renderCards() { const grid = document.getElementById('collectionGrid'); const total = Object.values(state.cards).reduce((a, b) => a + b, 0); document.getElementById('cardCount').textContent = total; grid.innerHTML = photoFiles.map((src, i) => { const count = state.cards[i] || 0; const artwork = count ? `<img src="${src}" alt="Legendary memory card ${i + 1}">` : `<div class="card-unknown" aria-label="Belum ditemukan">?</div>`; return `<button class="card-tile ${count ? 'is-discovered' : 'is-unknown'}" data-card="${i}" ${count ? '' : 'disabled aria-disabled="true"'}><div class="photo-card">${artwork}</div><div class="card-name">Memory ${String(i + 1).padStart(2, '0')}</div><div class="card-rarity">${count ? 'LEGENDARY · ×' + count : 'NOT DISCOVERED'}</div></button>` }).join('') }
       const questDefs = [{ id: 'plant3', name: 'Little Gardener', desc: 'Plant 3 crops', target: 3, reward: 35, xp: 20, stat: 'planted' }, { id: 'harvest3', name: 'First Harvests', desc: 'Harvest 3 crops', target: 3, reward: 45, xp: 25, stat: 'harvests' }, { id: 'sell2', name: 'Market Day', desc: 'Sell produce 2 times', target: 2, reward: 40, xp: 20, stat: 'sales' }, { id: 'care3', name: 'Best Dino Friend', desc: 'Care for your dino 3 times', target: 3, reward: 35, xp: 25, stat: 'care' }];
       function renderQuests() { document.getElementById('questList').innerHTML = questDefs.map(q => { const done = state.stats[q.stat] >= q.target, claimed = !!state.claimed[q.id]; return `<div class="quest"><div><strong>${q.name}</strong><small>${q.desc} · ${Math.min(state.stats[q.stat], q.target)}/${q.target}</small></div><button data-quest="${q.id}" ${!done || claimed ? 'disabled' : ''}>${claimed ? 'Claimed ✓' : `Claim +${q.reward} 🪙`}</button></div>` }).join('') }
-      function renderAll() { document.getElementById('coinCount').textContent = state.coins; document.getElementById('xpCount').textContent = state.xp; document.getElementById('seedCount').textContent = seedCount(); document.getElementById('levelLabel').textContent = `Valley Keeper · Level ${state.level}`; renderFarm(); renderPet(); renderCards(); renderQuests(); save() }
+      function renderAll() { document.getElementById('coinCount').textContent = state.coins; document.getElementById('xpCount').textContent = state.xp; document.getElementById('seedCount').textContent = seedCount(); document.getElementById('levelLabel').textContent = `Valley Keeper · Level ${state.level}`; renderFarm(); renderInventory(); renderPet(); renderCards(); renderQuests(); save() }
       function launchLegendaryConfetti(box) {
         box.querySelectorAll('.reveal-confetti').forEach(node => node.remove());
         const pieces = 90;
@@ -2861,13 +3025,15 @@
       document.getElementById('cardReveal').addEventListener('click', e => { if (e.target.id === 'cardReveal') closeCardReveal(); });
       document.querySelectorAll('.game-tab').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.game-tab').forEach(x => x.classList.toggle('active', x === b)); document.querySelectorAll('.game-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.tab)) }));
       let pendingPlantIndex = null;
-      function openPlantPicker(idx) { if (seedCount() < 1) { toast('No seeds left. Buy seeds from Seed Market.'); return } pendingPlantIndex = idx; document.getElementById('plantChoiceList').innerHTML = crops.map(c => { const owned = seedCount(c.id); return `<button class="plant-choice" data-choose-crop="${c.id}" ${owned < 1 ? 'disabled title="You do not own this seed"' : ''}><span class="choice-emoji">${c.emoji}</span><span><strong>${c.name}</strong><small>${owned} seed(s) owned · Grow ${Math.round(c.time / 1000)} sec · Sell for ${c.sell} coins · +${c.xp} XP</small></span></button>` }).join(''); document.getElementById('plantPicker').classList.add('open') }
+      function openPlantPicker(idx) { if (seedCount() < 1) { toast('No seeds left. Buy seeds from Seed Market.'); return } pendingPlantIndex = idx; document.getElementById('plantChoiceList').innerHTML = crops.filter(c => cropUnlocked(c)).map(c => { const owned = seedCount(c.id); return `<button class="plant-choice" data-choose-crop="${c.id}" ${owned < 1 ? 'disabled title="You do not own this seed"' : ''}><span class="choice-emoji">${c.emoji}</span><span><strong>${c.name}</strong><small>${owned} seed(s) owned · Grow ${Math.round(c.time / 1000)} sec · Sell for ${c.sell} coins · +${c.xp} XP</small></span></button>` }).join(''); document.getElementById('plantPicker').classList.add('open') }
       function closePlantPicker() { document.getElementById('plantPicker').classList.remove('open'); pendingPlantIndex = null }
       document.getElementById('closePlantPicker').addEventListener('click', closePlantPicker);
       document.getElementById('plantPicker').addEventListener('click', e => { if (e.target.id === 'plantPicker') closePlantPicker(); const choice = e.target.closest('[data-choose-crop]'); if (!choice || pendingPlantIndex === null) return; const c = cropById(choice.dataset.chooseCrop), idx = pendingPlantIndex; if (!c || seedCount(c.id) < 1) { if (c) toast(`You need a ${c.name} seed to plant this crop.`); return } state.seeds[c.id]--; state.plots[idx] = { ...state.plots[idx], crop: c.id, plantedAt: Date.now(), wateredAt: 0 }; state.stats.planted++; addXp(2); closePlantPicker(); toast(`${c.name} planted! It will grow over time 🌱`); renderAll() });
-      document.getElementById('plotGrid').addEventListener('click', e => { const plant = e.target.closest('[data-plant]'), water = e.target.closest('[data-water]'), harvest = e.target.closest('[data-harvest]'); if (plant) { openPlantPicker(+plant.dataset.plant) } if (water) { const p = state.plots[+water.dataset.water]; if (p.wateredAt < p.plantedAt) { p.wateredAt = Date.now(); toast('Watered! Growth time reduced by 20% 💧'); renderAll() } } if (harvest) { const p = state.plots[+harvest.dataset.harvest], c = cropById(p.crop); if (!c || growth(p) < 1) return; state.produce[c.id] = (state.produce[c.id] || 0) + 1; state.stats.harvests++; addXp(c.xp); p.crop = null; p.plantedAt = 0; p.wateredAt = 0; toast(`Harvested ${c.name}! +${c.xp} XP. A memory card might appear…`); if (Math.random() < .32) revealCard(); renderAll() } });
-      document.getElementById('seedShop').addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (!b) return; const c = cropById(b.dataset.buy); if (state.coins < c.cost) { toast('Not enough coins. Sell your harvest first!'); return } state.coins -= c.cost; addSeeds(c.id, 1); toast(`${c.name} seed added to your seed bag.`); renderAll() });
-      document.getElementById('sellProduce').addEventListener('click', () => { let earned = 0, items = 0; for (const [id, n] of Object.entries(state.produce)) { const c = cropById(id); earned += c.sell * n; items += n; state.produce[id] = 0 } if (!items) return; state.coins += earned; state.stats.sales++; addXp(items * 5); toast(`Sold ${items} harvest item(s) for ${earned} coins! 🪙`); renderAll() });
+      document.getElementById('plotGrid').addEventListener('click', e => { const plant = e.target.closest('[data-plant]'), water = e.target.closest('[data-water]'), harvest = e.target.closest('[data-harvest]'), fertilize = e.target.closest('[data-fertilize]'); if (plant) { openPlantPicker(+plant.dataset.plant) } if (water) { const p = state.plots[+water.dataset.water]; if (p.wateredAt < p.plantedAt) { p.wateredAt = Date.now(); toast('Watered! Growth time reduced by 20% 💧'); renderAll() } } if (fertilize) { const p = state.plots[+fertilize.dataset.fertilize], c = cropById(p.crop); if (p && c && state.fertilizer > 0 && growth(p) < 1) { p.plantedAt -= c.time * .25; state.fertilizer--; toast(`${c.name} received a Lunar Fertilizer boost! 🧪`); renderAll() } } if (harvest) { const p = state.plots[+harvest.dataset.harvest], c = cropById(p.crop); if (!c || growth(p) < 1) return; state.produce[c.id] = (state.produce[c.id] || 0) + 1; state.stats.harvests++; addXp(c.xp); p.crop = null; p.plantedAt = 0; p.wateredAt = 0; toast(`Harvested ${c.name}! +${c.xp} XP. A memory card might appear…`); if (Math.random() < .32) revealCard(); renderAll() } });
+      document.getElementById('seedShop').addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (!b) return; const c = cropById(b.dataset.buy); if (!c || !cropUnlocked(c)) { toast('Unlock all 12 farm plots to access rare seeds.'); return } if (state.coins < c.cost) { toast('Not enough coins. Sell your harvest first!'); return } state.coins -= c.cost; addSeeds(c.id, 1); toast(`${c.name} seed added to your seed bag.`); renderAll() });
+      document.getElementById('inventoryGrid').addEventListener('click', e => { const b = e.target.closest('[data-use-crop]'); if (!b) return; const c = cropById(b.dataset.useCrop); if (!c || !cropUnlocked(c) || (state.produce[c.id] || 0) < 1) return; state.produce[c.id]--; state.pet.hunger = Math.min(100, state.pet.hunger + (c.use.hunger || 0)); state.pet.happy = Math.min(100, state.pet.happy + (c.use.happy || 0)); state.pet.careXp += c.use.careXp || 0; state.stats.care++; addXp(Math.max(2, Math.floor((c.use.careXp || 0) / 3))); toast(`${c.name} used! Your dino enjoyed it. 🦕`); renderAll() });
+      document.getElementById('craftFertilizer').addEventListener('click', () => { if (unlockedPlotCount() < 9) return; if ((state.produce.moonberry || 0) < 2 || (state.produce.starcarrot || 0) < 1) { toast('Need 2 Moonberries and 1 Star Carrot to craft.'); return } state.produce.moonberry -= 2; state.produce.starcarrot -= 1; state.fertilizer = (state.fertilizer || 0) + 1; toast('Lunar Fertilizer crafted! Use it on a growing crop. 🧪'); renderAll() });
+      document.getElementById('sellProduce').addEventListener('click', () => { let earned = 0, items = 0; for (const [id, n] of Object.entries(state.produce)) { const c = cropById(id); if (!c) continue; earned += c.sell * n; items += n; state.produce[id] = 0 } if (!items) return; state.coins += earned; state.stats.sales++; addXp(items * 5); toast(`Sold ${items} harvest item(s) for ${earned} coins! 🪙`); renderAll() });
       document.getElementById('feedDino').addEventListener('click', () => { if (state.coins < 8) { toast('Need 8 coins to feed your dino.'); return } state.coins -= 8; state.pet.hunger = Math.min(100, state.pet.hunger + 30); state.pet.careXp += 12; state.pet.happy = Math.min(100, state.pet.happy + 5); state.stats.care++; addXp(5); toast('Yum! Your dino grew a little stronger 🍓'); renderAll() });
       document.getElementById('playDino').addEventListener('click', () => { state.pet.happy = Math.min(100, state.pet.happy + 25); state.pet.hunger = Math.max(0, state.pet.hunger - 5); state.pet.careXp += 15; state.stats.care++; addXp(6); toast('A lovely playtime! +15 Dino care XP 🎾'); renderAll() });
       document.getElementById('restDino').addEventListener('click', () => { state.pet.happy = Math.min(100, state.pet.happy + 8); state.pet.hunger = Math.max(0, state.pet.hunger - 3); state.pet.careXp += 5; state.stats.care++; addXp(3); document.getElementById('dinoWalker').classList.add('sleep'); setTimeout(() => document.getElementById('dinoWalker').classList.remove('sleep'), 2500); toast('Your dino is having a peaceful rest 🌙'); renderAll() });
